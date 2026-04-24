@@ -1,0 +1,6 @@
+# Ambiente virtual do build DOCX (ver scripts/build_docx.py)
+scripts/.venv/
+
+__pycache__/
+*.py[cod]
+*$py.class

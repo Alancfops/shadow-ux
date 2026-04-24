@@ -1,0 +1,43 @@
+---
+description: Estrutura de documentos UX (modelo_final) + normas ABNT para faculdade
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# Documentos UX acadêmicos (`docs/modelo_final.md` + ABNT)
+
+**Fonte única** para estrutura de conteúdo e ABNT neste projeto. Agentes e skills **referenciam** este ficheiro; não duplicar estas listas em `.cursor/agents/` nem em skills de build.
+
+Para Markdown em `docs/` que vire entrega acadêmica (DOCX/PDF), combine a **montagem do modelo_final** com **ABNT**; se o curso tiver manual próprio, ele **prevalece**.
+
+## Estrutura obrigatória (conteúdo)
+
+1. **Página 1 — capa institucional:** logotipo CESMAC em `assets/logo/logo_cesmac.png` (centralizado) e, abaixo, o nome do autor **Alan Cristian** (centralizado). Demais dados da capa (curso, disciplina, cidade, ano, título completo) entram conforme manual da faculdade — no `modelo_final.md`, o corpo textual começa após o separador seguinte à capa. No DOCX/PDF: quebra de página após a capa antes do título principal do trabalho.
+2. **Identificação do trabalho** — título, propósito, produto/versão/data (como no `modelo_final.md` após a capa).
+3. **Persona** — tabelas perfil + detalhes; vínculo com o PRD.
+4. **Contexto do sistema** — problema, solução, escopo (mock, persistência), navegação; fonte: PRD.
+5. **Jornada** — grade **5 colunas** (Conscientização → Lealdade) × **6 linhas** (Etapas; Ações; Metas; Sentimentos; Dores; Oportunidades), com perguntas-guia quando útil.
+6. **Fluxos** — por fluxo: objetivo, tabela (Ordem, Tela, Ações, Metas, Sentimentos, Dores, Oportunidades), sequência resumida com setas.
+7. Referências de artefatos (PRD, jornada, persona, fluxos); notas de conversão Word (figuras, estilos, capa CESMAC + autor).
+
+## ABNT — formatação (NBR 14724; conferir manual local)
+
+| Item | Padrão usual |
+|------|----------------|
+| Papel | A4, retrato |
+| Margens | Superior/esquerda **3 cm**; inferior/direita **2 cm** (variar só se o curso mandar) |
+| Fonte | Arial ou Times **12 pt** no corpo |
+| Espaçamento | **1,5** entre linhas |
+| Parágrafo | **Justificado**; recuo primeira linha **1,25 cm** |
+| Numeração | Hierárquica (1, 1.1); páginas arábicas (pré-textuais conforme curso) |
+
+**Tabelas:** título **acima** (“Tabela n – …”); nota/fonte **abaixo** se necessário. **Figuras:** legenda **abaixo** (“Figura n – …”) + **fonte** (autoria ou referência).
+
+## ABNT — citações e referências (NBR 10520 / NBR 6023)
+
+- Curta: aspas + **(SOBRENOME, ANO)**. Longa: recuo + autor-ano.
+- Lista final: só o citado; alfabética; **NBR 6023** — ex. livro: `SOBRENOME, Nome. **Título**. Edição. Local: Editora, ano.`
+
+## Checklist
+
+Capa p.1: logo CESMAC + nome **Alan Cristian**; estrutura 1–7 do modelo; jornada 5×6; fluxos com objetivo + tabela + resumo; DOCX com margens/fonte/1,5/recuo; figuras/tabelas numeradas; referências completas.

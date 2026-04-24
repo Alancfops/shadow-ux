@@ -1,0 +1,47 @@
+---
+description: Padrão para criar e editar rules, agents, commands e skills no .cursor/ (hierarquia, formatos, anti-redundância)
+globs: .cursor/**/*
+alwaysApply: false
+---
+
+# Ecossistema `.cursor/` deste repositório
+
+Use este padrão ao **criar ou alterar** rules, subagentes, commands ou skills. Objetivo: **uma fonte de verdade** por tema, menos tokens e menos cópias no prompt.
+
+## Hierarquia (quem define o quê)
+
+| Tipo | Ficheiro | Responsabilidade |
+|------|-----------|------------------|
+| **Rule** | `rules/*.mdc` | Requisitos, listas longas, checklists, normas (ex.: ABNT, estrutura de secções). **É a autoridade** quando existir. |
+| **Agent** | `agents/<nome>.md` | Papel, tom, *quando* atuar; **remissões por caminho** às rules/skills. **Não** duplicar listas da rule. |
+| **Skill** | `skills/<nome>/SKILL.md` | Workflow técnico pontual (scripts, ferramentas, passos de build). **Não** duplicar conteúdo já na rule de produto. |
+| **Command** | `commands/<nome>.md` | Prompt curto do slash `/<nome>`; tabela ou bullets que **encadeiam** agent + rule + skill. **Sem** recitar a rule inteira. |
+
+Ordem típica de leitura num fluxo: **command → agent → rule(s) → skill(s)**.
+
+## Formatos obrigatórios
+
+**Rules (`.mdc`):** YAML com `description`, `globs` **ou** `alwaysApply: true` (um dos dois); corpo Markdown conciso (preferir menos de 50 linhas por regra; dividir por tema).
+
+**Agents (`.md`):** YAML com `name` (minúsculas e hífens) e `description` (terceira pessoa, quando usar); corpo = identidade + links para rules/skills.
+
+**Skills:** pasta `skills/<nome>/` com `SKILL.md`; frontmatter `name` + `description` (o quê + quando); corpo = passos e ficheiros tocáveis.
+
+**Commands:** Markdown simples no corpo; o **nome do ficheiro** define o comando (`gerar.md` → `/gerar`). Opcional: primeira linha `# /nome` para clareza. Evitar YAML no command salvo necessidade comprovada no teu Cursor.
+
+## Anti-padrões
+
+- Copiar checklist ou tabelas longas da **rule** para **agent** ou **skill**.
+- Duas rules com o mesmo tema (fundir ou referenciar uma à outra).
+- Skill a explicar política de conteúdo que já está na rule (remeter: “ver rule X”).
+- Command com parágrafos que repetem a rule — substituir por “aplicar `rules/….mdc`”.
+
+## Checklist ao adicionar algo novo
+
+- [ ] O conteúdo “normativo” longo está só numa **rule** com `globs` adequados?
+- [ ] O **agent** só remete e define papel/tom?
+- [ ] A **skill** cobre só ferramenta/fluxo técnico?
+- [ ] O **command** só delega e nomeia ficheiros?
+- [ ] Índice em `.cursor/README.md` atualizado se aparecer novo tipo ou fluxo principal.
+
+Referência: detalhe da hierarquia em `.cursor/README.md`.
